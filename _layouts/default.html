@@ -67,6 +67,7 @@
 	      </ol>
            </nav>
            <div class="td-content">        
+            {% if site.staging %}{% include stagingalert.html %}{% endif %}
             {% if site.version_params.versioning == true %}
               {% if site.version_params.latest != currentpageversion %}
               {% capture civersion %}

@@ -29,10 +29,10 @@ Annotations may be generated and listed using the enrichment panel. This panel m
     <figcaption class="figure-caption">The 'enrichment panel' (highlighter) icon at the top-right corner of the interface may be used to open and close the annotation panel. </figcaption>
 </figure>
 
-The enrichment panel has four tabs -- `Annotation Tools` to generate annotations, [`Markup Tools`]({{ site.base_url}}/docs/advanced/markup)  to create editorial observations in and interventions to the text, [`Enrichment List`]({{ site.base_url}}/docs/advanced/enrichlist) to obtain a quick overview of the annotations currently present within your encoding and an option to log in to `Solid`.
+The enrichment panel has four tabs -- `Annotation Tools` to generate annotations, [`Markup Tools`]({{ site.baseurl}}/docs/advanced/markup)  to create editorial observations in and interventions to the text, [`Enrichment List`]({{ site.baseurl}}/docs/advanced/enrichlist) to obtain a quick overview of the annotations currently present within your encoding and an option to log in to `Solid`.
 
 ### Tools for making annotations 
-To generate inline annotations using mei-friend, you must first [select one or more score elements]({{ site.base_url }}/docs/basic/inserting/#selecting-elements) that you wish to annotate. Note that [each element must possess a valid `@xml:id` attribute]({{ site.base_url }}/docs/basic/manipulating/#add-ids-to-or-remove-from-mei-encoding) in order to be annotated. 
+To generate inline annotations using mei-friend, you must first [select one or more score elements]({{ site.baseurl }}/docs/basic/inserting/#selecting-elements) that you wish to annotate. Note that [each element must possess a valid `@xml:id` attribute]({{ site.baseurl }}/docs/basic/manipulating/#add-ids-to-or-remove-from-mei-encoding) in order to be annotated. 
 
 Choose among the tools available through the annotation panel to annotate your selection (Fig.&thinsp;2). Currently implemented annotation types include [`Highlight`](#highlight) (highlighter icon), [`Describe`](#describe) (pencil icon), and [`Link`](#link) (chain-link icon). 
 
@@ -46,7 +46,7 @@ Choose among the tools available through the annotation panel to annotate your s
 #### Highlight 
 The 'Highlight' tool (highlighter icon) creates an inline annotation that targets each selected element: an <a href="https://music-encoding.org/guidelines/v5/elements/annot.html">`annot` element</a> with each selected element's `@xml:id` in its [`<annot@plist>`](https://music-encoding.org/guidelines/v5/elements/annot.html#attributes){:target="_blank"}. The `<annot>` is placed within the encoding at the [closest valid location](https://music-encoding.org/guidelines/v5/elements/annot.html#containedBy){:target="_blank"} relative to the first selected element.
 
-If the [`Show annotations`]({{ site.base_url}}/docs/basic/settings#annotations) setting is not disabled, the selected elements will be highlighted using green shading within the notation panel (Fig.&thinsp;3).
+If the [`Show annotations`]({{ site.baseurl}}/docs/basic/settings#annotations) setting is not disabled, the selected elements will be highlighted using green shading within the notation panel (Fig.&thinsp;3).
 
 <figure class="thirdwidth">
     <div class="figure-title">Fig.&thinsp;3: A 'highlight' annotation.</div>
@@ -70,7 +70,7 @@ The `Describe` tool (pencil icon) creates an inline annotation using the same me
 #### Link
 The `Link` tool (chain-link icon) creates an inline annotation using the same mechanism as the [`Highlight`](#highlight) tool. In addition, it pops up an alert window to prompt the user to enter a URI (Web address). This URI is then entered into the [body of the generated `annot` element](https://music-encoding.org/guidelines/v5/elements/annot.html#mayContain){:target="_blank"} as a [`ptr`](https://music-encoding.org/guidelines/v5/elements/ptr.html){:target="_blank"} element with its [`<ptr@target>`](https://mu/ic-encoding.org/guidelines/v4/elements/ptr.html#attributes){:target="_blank"} pointing to the supplied URI. 
 
-If the [`Show annotations`]({{ site.base_url}}/docs/basic/settings#annotations)) setting is not disabled, the selected elements will be highlighted using red shading within the notation panel (Fig.&thinsp;3). The mouse cursor will turn into a pointer indicator when hovering over the selected elements, and a tooltip will display the URI entered by the user (Fig.&thinsp;5). Clicking on a selected element will open the URI in a new browser tab.
+If the [`Show annotations`]({{ site.baseurl}}/docs/basic/settings#annotations)) setting is not disabled, the selected elements will be highlighted using red shading within the notation panel (Fig.&thinsp;3). The mouse cursor will turn into a pointer indicator when hovering over the selected elements, and a tooltip will display the URI entered by the user (Fig.&thinsp;5). Clicking on a selected element will open the URI in a new browser tab.
 
 <figure class="halfwidth">
     <div class="figure-title">Fig.&thinsp;5: A 'link' annotation.</div>
@@ -92,4 +92,4 @@ You can [click here](https://mei-friend.mdw.ac.at/?file=https://raw.githubuserco
 
 {% include alert.html type="info" title="Identifiers and URI fragments" content="Any MEI element identified with an <code>@xml:id </code> can be refered to by a URI using the 'fragments' approach discussed above, as long as the MEI file itself has a URI (i.e., is hosted on the Web). Conversely, MEI elements <em>must</em> have an <code>@xml:id</code> to be referenced via a URI." %}
 
-Different Linked Data structures of varying complexity and abstraction may be used to annotate MEI elements by reference to their (fragment) URIs. Currently, mei-friend supports annotations adhering to the [Web Annotation Data Model](https://www.w3.org/TR/annotation-model/){:target="_blank"}, but support of more music-specific annotation models -- see [further reading](/docs/furtherreading) -- is under development.
+Different Linked Data structures of varying complexity and abstraction may be used to annotate MEI elements by reference to their (fragment) URIs. Currently, mei-friend supports annotations adhering to the [Web Annotation Data Model](https://www.w3.org/TR/annotation-model/){:target="_blank"}, but support of more music-specific annotation models -- see [further reading]({{ site.baseurl }}/docs/furtherreading) -- is under development.

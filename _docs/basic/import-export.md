@@ -18,7 +18,7 @@ Supported formats (through Verovio):
 * [PAE](https://en.wikipedia.org/wiki/Plaine_%26_Easie_Code){:target="_blank"} (Plaine and Easie)
 * [ABC](https://en.wikipedia.org/wiki/ABC_notation){:target="_blank"} (file name must end with ".abc")
 
-<sup>*</sup>n.b., Humdrum Kern is supported in Verovio's release versions, but not in the current development version, as [configured in the mei-friend settings](/docs/basic/settings#general). 
+<sup>*</sup>n.b., Humdrum Kern is supported in Verovio's release versions, but not in the current development version, as [configured in the mei-friend settings]({{ site.baseurl }}/docs/basic/settings#general). 
 
 ## Supported import modes
 
@@ -48,7 +48,7 @@ Local files in any supported format may also be opened using drag'n'drop. When a
 
 Remotely-hosted files may be opened directly from their Web location by selecting `File->Open URL` (Fig.&thinsp;3), as long as the Web host supports [Cross-Origin Resource Sharing (CORS)](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS){:target="_blank"}. If CORS is not supported, a corresponding error is displayed in the dialog modal; in this case, you may still download the file to your machine and open the local copy, as described above. 
 
-mei-friend features a selection of publicly-licensed, Web-hosted encodings through its public repertoire, which may be accessed either from the 'Open URL' dialog, or via `File->Public repertoire`. Choose a composer and an encoding to pre-populate the URL field with a corresponding Web address. We encourage [proposals for additions to the public repertoire]({{ site.base_url }}/docs/advanced/repertoire)!
+mei-friend features a selection of publicly-licensed, Web-hosted encodings through its public repertoire, which may be accessed either from the 'Open URL' dialog, or via `File->Public repertoire`. Choose a composer and an encoding to pre-populate the URL field with a corresponding Web address. We encourage [proposals for additions to the public repertoire]({{ site.baseurl }}/docs/advanced/repertoire)!
 
 <figure class="figure">
     <div class="figure-title">Fig.&thinsp;3: Open URL / Public repertoire dialog.</div> 
@@ -81,7 +81,7 @@ Clicking on `File->Save MIDI` will instruct your browser to download a standard 
 
 ### Preview and save PDF
 
-Clicking on `File->Preview PDF` (`CTRL-P` on PC, or `CMD-P` on macOS, see Fig.&thinsp;4) will activate the PDF preview mode. This mode uses the page-size and margin settings specified in the [Verovio settings panel]({{ site.base_url }}/docs/basic/settings#verovio-settings) to display the notation as a full page. It will also provide a page-range selection modal to specify which pages to export into the PDF to be generated, by setting (one of): all pages, the current page, a specific page range, or selected pages and page ranges specified by entering the corresponding page numbers and ranges (such as `2, 5-8`, separated by commas for individual pages and hyphens for page ranges). 
+Clicking on `File->Preview PDF` (`CTRL-P` on PC, or `CMD-P` on macOS, see Fig.&thinsp;4) will activate the PDF preview mode. This mode uses the page-size and margin settings specified in the [Verovio settings panel]({{ site.baseurl }}/docs/basic/settings#verovio-settings) to display the notation as a full page. It will also provide a page-range selection modal to specify which pages to export into the PDF to be generated, by setting (one of): all pages, the current page, a specific page range, or selected pages and page ranges specified by entering the corresponding page numbers and ranges (such as `2, 5-8`, separated by commas for individual pages and hyphens for page ranges). 
 
 Switching into the preview-PDF mode will change certain Verovio settings (`'Adjust page height': false, 'mm output': true`) to enable the full-page view through Verovio. It also hides certain non-PDF-relevant notation control bar items ('flip-to-page' and 'update'), and shows the notation font selector.  When closing the preview-PDF mode (by clicking the `x` button or pressing `ESC`), the original notation control bar settings, as shown in the mei-friend settings panel, will be restored. 
 

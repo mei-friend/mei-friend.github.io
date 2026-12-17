@@ -1,0 +1,73 @@
+# Publishes both versions of the help pages as a single GitHub Pages site:
+#
+#   main    -> https://mei-friend.github.io/
+#   staging -> https://mei-friend.github.io/staging/
+#
+# GitHub Pages replaces the whole site on every deployment, so a push to either
+# branch rebuilds both. If either build fails, nothing is deployed and the
+# currently published site stays up.
+name: Deploy help pages
+
+on:
+  push:
+    branches:
+      - 'main'
+      - 'staging'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; let a running one finish
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: production
+
+      - name: Checkout staging
+        uses: actions/checkout@v4
+        with:
+          ref: staging
+          path: staging
+
+      - name: Apply staging configuration
+        # jekyll-build-pages only reads _config.yml; later keys override earlier ones
+        run: cat staging/_config.staging.yml >> staging/_config.yml
+
+      # Production first: Jekyll empties its destination directory before writing
+      - name: Build production
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./production
+          destination: ./_site
+
+      - name: Build staging
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./staging
+          destination: ./_site/staging
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

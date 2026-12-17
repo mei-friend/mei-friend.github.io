@@ -73,7 +73,7 @@ Before using `Renumber measures (exec)` it is recommended to use `Renumber measu
 
 ### Add ids to or remove from MEI encoding
 
-`xml:id` can be either added or removed with `Add ids to MEI` and `Remove ids from MEi`. Ids will only be removed inside of `<body>` elements so e.g., `<meiHead>` is no affected. Removing keeps all `@xml:id` that are referenced somewhere (e.g., by a slur) to not lose any information about the encoding. The style of ids that are being generated can be selected in the [settings]({{ site.basurl }}/docs/basic/settings/#general). 
+`xml:id` can be either added or removed with `Add ids to MEI` and `Remove ids from MEi`. Ids will only be removed inside of `<body>` elements so e.g., `<meiHead>` is no affected. Removing keeps all `@xml:id` that are referenced somewhere (e.g., by a slur) to not lose any information about the encoding. The style of ids that are being generated can be selected in the [settings]({{ site.baseurl }}/docs/basic/settings/#general). 
 
 <figure class="figure">
     <div class="figure-title">Fig.&thinsp;5: Removing and adding ids.</div>

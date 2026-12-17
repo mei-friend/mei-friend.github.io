@@ -1,3 +1,24 @@
+# mei-friend help pages
+
+Source of the [mei-friend help pages](https://mei-friend.github.io), built with Jekyll and published through GitHub Pages.
+
+## Branches and deployment
+
+| Branch | Published at |
+|---|---|
+| `main` | <https://mei-friend.github.io/> |
+| `staging` | <https://mei-friend.github.io/staging/> |
+| `develop` | not published |
+
+Work on `develop` (or a `develop-<feature>` branch), merge into `staging` to preview, then into `main` to release.
+Pushing to `main` or `staging` runs [.github/workflows/pages.yml](.github/workflows/pages.yml), which rebuilds and publishes both sites together.
+Staging-only settings live in [_config.staging.yml](_config.staging.yml).
+
+When linking to another page or an image, always start the path with `{{ site.baseurl }}`.
+Without it, the link works in production but leads out of the staging site.
+
+The rest of this file describes the theme the site is based on.
+
 # Docsy Jekyll Theme
 
 [![CircleCI](https://circleci.com/gh/vsoch/docsy-jekyll/tree/master.svg?style=svg)](https://circleci.com/gh/vsoch/docsy-jekyll/tree/master)

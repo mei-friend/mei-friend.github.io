@@ -20,7 +20,7 @@ Development of both the mei-friend editor, and the documentation available on th
 
 The mei-friend editor is developed under an [AGPL v3 license](https://github.com/mei-friend/mei-friend/blob/main/LICENSE){:target="\_blank"}. While we endevour to positively contribute to your music encoding enjoyment and success, and aim to ensure the stability, safety, and security of all data and workflows operated upon by mei-friend, please be aware of the terms outlined within this license, particularly sections 16 (disclaimer of warranty) and 17 (limitation of liability).
 
-See the ['About' page]({{ site.base_url }}/about) for more information about contributors, funding, and licensing.
+See the ['About' page]({{ site.baseurl }}/about) for more information about contributors, funding, and licensing.
 
 ## Conventions
 

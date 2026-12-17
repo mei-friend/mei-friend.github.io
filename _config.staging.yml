@@ -1,0 +1,14 @@
+# Overrides for the staging site at https://mei-friend.github.io/staging/
+#
+# The deployment workflow (.github/workflows/pages.yml) appends this file to
+# _config.yml when it builds the 'staging' branch. Production never uses it.
+#
+# To preview the staging site locally:
+#   bundle exec jekyll serve --config _config.yml,_config.staging.yml
+
+title: Help (staging)
+baseurl: "/staging"
+github_branch: "staging"
+
+# Shows the staging banner and asks search engines not to index the site
+staging: true

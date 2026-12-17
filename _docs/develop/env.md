@@ -25,6 +25,15 @@ We maintain three public-facing instances of mei-friend:
 
 Additionally, we maintain a '[develop](https://github.com/mei-friend/mei-friend/tree/develop)' branch of our codebase, used to run tests and integrate different streams of development until they are sufficiently mature for release to staging; and, a number of 'develop-_feature_' branches, used for independent development of specific features, which are merged into 'develop' once implemented.
 
+## Help page environments
+
+These help pages follow the same pattern, with two public-facing versions:
+
+- The production help pages, available from <https://mei-friend.github.io> and serving the '[main](https://github.com/mei-friend/mei-friend.github.io/tree/main)' branch of the documentation repository. These describe the latest release of mei-friend.
+- The staging help pages, available from <https://mei-friend.github.io/staging/> and serving the '[staging](https://github.com/mei-friend/mei-friend.github.io/tree/staging)' branch. These may describe features that have not been released yet, and display a notice at the top of each page.
+
+Changes to the documentation are collected in the '[develop](https://github.com/mei-friend/mei-friend.github.io/tree/develop)' branch before they move to staging.
+
 ## Which environment am I using?
 
 The current environment is reflected:
@@ -44,4 +53,4 @@ The current environment is reflected:
     </figcaption>
 </figure>
 
-Please see the section on [developing mei-friend]({{ site.base_url }}/docs/advanced/dev) for further information on contributing to our codebase.
+Please see the section on [contributing to mei-friend]({{ site.baseurl }}/docs/develop/contributing/) for further information on contributing to our codebase.

@@ -65,7 +65,7 @@ Here you may read about the basic topics related to the usage of mei-friend.
                             <p>dos.title: {{ dos.title }}; dos.description: {{ dos.description }}.</p>
                             {% if dos.title == i.title %}
                                 <div class="entry">
-                                    <h5><a href="{{ i.url | prepend: '/' | prepend: site.url }}">{{ i.title }}</a></h5>
+                                    <h5><a href="{{ i.url | prepend: '/' | prepend: site.baseurl }}">{{ i.title }}</a></h5>
                                     <p>dos.description: <b>{{ dos.description }}</b>, i.url: <b>{{ i.url }}.</b></p>
                                 </div>
                             {% endif %}
