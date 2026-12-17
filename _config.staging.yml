@@ -10,5 +10,5 @@ title: Help (staging)
 baseurl: "/staging"
 github_branch: "staging"
 
-# Shows the staging banner and asks search engines not to index the site
-staging: true
+# Names the version in the banner and asks search engines not to index the site
+preview: staging

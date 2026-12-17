@@ -1,0 +1,14 @@
+# Overrides for the develop site at https://mei-friend.github.io/develop/
+#
+# The deployment workflow (.github/workflows/pages.yml) appends this file to
+# _config.yml when it builds the 'develop' branch. Production never uses it.
+#
+# To preview the develop site locally:
+#   bundle exec jekyll serve --config _config.yml,_config.develop.yml
+
+title: Help (develop)
+baseurl: "/develop"
+github_branch: "develop"
+
+# Names the version in the banner and asks search engines not to index the site
+preview: develop

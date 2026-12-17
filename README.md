@@ -8,14 +8,14 @@ Source of the [mei-friend help pages](https://mei-friend.github.io), built with 
 |---|---|
 | `main` | <https://mei-friend.github.io/> |
 | `staging` | <https://mei-friend.github.io/staging/> |
-| `develop` | not published |
+| `develop` | <https://mei-friend.github.io/develop/> |
 
-Work on `develop` (or a `develop-<feature>` branch), merge into `staging` to preview, then into `main` to release.
-Pushing to `main` or `staging` runs [.github/workflows/pages.yml](.github/workflows/pages.yml), which rebuilds and publishes both sites together.
-Staging-only settings live in [_config.staging.yml](_config.staging.yml).
+Work on `develop` (or a `develop-<feature>` branch), merge into `staging` to preview a release, then into `main` to publish it.
+Pushing to any of these three branches runs [.github/workflows/pages.yml](.github/workflows/pages.yml), which rebuilds and publishes all three sites together.
+Settings specific to one site live in [_config.staging.yml](_config.staging.yml) and [_config.develop.yml](_config.develop.yml).
 
 When linking to another page or an image, always start the path with `{{ site.baseurl }}`.
-Without it, the link works in production but leads out of the staging site.
+Without it, the link works in production but leads out of the staging and develop sites.
 
 The rest of this file describes the theme the site is based on.
 

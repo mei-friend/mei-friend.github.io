@@ -27,12 +27,11 @@ Additionally, we maintain a '[develop](https://github.com/mei-friend/mei-friend/
 
 ## Help page environments
 
-These help pages follow the same pattern, with two public-facing versions:
+These help pages follow the same pattern, with three public-facing versions:
 
 - The production help pages, available from <https://mei-friend.github.io> and serving the '[main](https://github.com/mei-friend/mei-friend.github.io/tree/main)' branch of the documentation repository. These describe the latest release of mei-friend.
 - The staging help pages, available from <https://mei-friend.github.io/staging/> and serving the '[staging](https://github.com/mei-friend/mei-friend.github.io/tree/staging)' branch. These may describe features that have not been released yet, and display a notice at the top of each page.
-
-Changes to the documentation are collected in the '[develop](https://github.com/mei-friend/mei-friend.github.io/tree/develop)' branch before they move to staging.
+- The develop help pages, available from <https://mei-friend.github.io/develop/> and serving the '[develop](https://github.com/mei-friend/mei-friend.github.io/tree/develop)' branch. Changes to the documentation are collected here before they move to staging, so these pages are work in progress and may be incomplete or incorrect. They also display a notice at the top of each page.
 
 ## Which environment am I using?
 

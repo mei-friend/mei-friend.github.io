@@ -1,11 +1,15 @@
-# Publishes both versions of the help pages as a single GitHub Pages site:
+# Publishes all versions of the help pages as a single GitHub Pages site:
 #
 #   main    -> https://mei-friend.github.io/
 #   staging -> https://mei-friend.github.io/staging/
+#   develop -> https://mei-friend.github.io/develop/
 #
-# GitHub Pages replaces the whole site on every deployment, so a push to either
-# branch rebuilds both. If either build fails, nothing is deployed and the
-# currently published site stays up.
+# GitHub Pages replaces the whole site on every deployment, so a push to any of
+# these branches rebuilds all of them.
+#
+# If the main or staging build fails, nothing is deployed and the currently
+# published site stays up. If only the develop build fails, the others are still
+# deployed, /develop/ is missing until it is fixed, and the run is marked failed.
 name: Deploy help pages
 
 on:
@@ -13,6 +17,7 @@ on:
     branches:
       - 'main'
       - 'staging'
+      - 'develop'
   workflow_dispatch:
 
 permissions:
@@ -28,6 +33,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      develop: ${{ steps.develop.outcome }}
     steps:
       - name: Checkout main
         uses: actions/checkout@v4
@@ -41,9 +48,17 @@ jobs:
           ref: staging
           path: staging
 
-      - name: Apply staging configuration
+      - name: Checkout develop
+        uses: actions/checkout@v4
+        with:
+          ref: develop
+          path: develop
+
+      - name: Apply staging and develop configuration
         # jekyll-build-pages only reads _config.yml; later keys override earlier ones
-        run: cat staging/_config.staging.yml >> staging/_config.yml
+        run: |
+          cat staging/_config.staging.yml >> staging/_config.yml
+          cat develop/_config.develop.yml >> develop/_config.yml
 
       # Production first: Jekyll empties its destination directory before writing
       - name: Build production
@@ -58,6 +73,14 @@ jobs:
           source: ./staging
           destination: ./_site/staging
 
+      - name: Build develop
+        id: develop
+        continue-on-error: true
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./develop
+          destination: ./_site/develop
+
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
 
@@ -71,3 +94,14 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  # Runs last so that a broken develop build is noticed without holding up the rest
+  report-develop:
+    needs: [build, deploy]
+    if: needs.build.outputs.develop == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report failed develop build
+        run: |
+          echo "::error::The develop build failed, so /develop/ is missing from the published site. See the 'Build develop' step."
+          exit 1
