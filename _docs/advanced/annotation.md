@@ -32,7 +32,7 @@ Annotations may be generated and listed using the enrichment panel. This panel m
 The enrichment panel has four tabs -- `Annotation Tools` to generate annotations, [`Markup Tools`]({{ site.baseurl}}/docs/advanced/markup)  to create editorial observations in and interventions to the text, [`Enrichment List`]({{ site.baseurl}}/docs/advanced/enrichlist) to obtain a quick overview of the annotations currently present within your encoding and an option to log in to `Solid`.
 
 ### Tools for making annotations 
-To generate inline annotations using mei-friend, you must first [select one or more score elements]({{ site.baseurl }}/docs/basic/inserting/#selecting-elements) that you wish to annotate. Note that [each element must possess a valid `@xml:id` attribute]({{ site.baseurl }}/docs/basic/manipulating/#add-ids-to-or-remove-from-mei-encoding) in order to be annotated. 
+To generate inline annotations using mei-friend, you must first [select one or more score elements]({{ site.baseurl }}/docs/basic/inserting/#selecting-elements) that you wish to annotate. Note that [each element must possess a valid `@xml:id` attribute]({{ site.baseurl }}/docs/basic/meitoolbox/#ids) in order to be annotated. 
 
 Choose among the tools available through the annotation panel to annotate your selection (Fig.&thinsp;2). Currently implemented annotation types include [`Highlight`](#highlight) (highlighter icon), [`Describe`](#describe) (pencil icon), and [`Link`](#link) (chain-link icon). 
 

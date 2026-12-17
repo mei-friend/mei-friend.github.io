@@ -77,6 +77,10 @@ Inserting a beam works along the same lines as above: First select the notes tha
 
 An `octave` element is inserted again on a series of selected notes, pressing `O` for inserting the most common "8va" octave element. This will insert an octave element at the end of the measure of the first selected element, with `@startid` and `@endid` attributes pointing to the first and the last selected element and a `dis` and a `dis.place` attribute for the extent and direction of displacement. All notes selected will be processed adding an `oct.ges` attribute to accommodate the displacement information. To insert other displacements as the default 8 tones up (such as 15 tones down), use the modifyer keys as shown in the menu bar or [cheat sheet]({{ site.baseurl }}/cheatsheet/#inserting-elements)). To delete an `octave` element, just use `DELETE`; it will remove the element and all added `oct.ges` attributes of the notes under the octave spanner.
 
+### Inserting lyrics
+
+To enter lyrics, select the first note and choose `Insert -> Lyrics` or press `CTRL - L` (`CMD - L` under macOS). You can then type syllable by syllable below the notes. See [Lyrics]({{ site.baseurl }}/docs/basic/lyrics) for details, and for a way to paste the text of a whole verse.
+
 ### Inserting a supplied element
 
 For details, please see [Critical Apparatus & Editorial Markup]({{ site.baseurl }}/docs/advanced/markup).
@@ -85,4 +89,4 @@ For details, please see [Critical Apparatus & Editorial Markup]({{ site.baseurl 
 
 Articulation can be toggled (added or removed) by selecting a single or multiple notes and pressing the desired articulation. Select multiple notes either by drag-select or by holding the modifyer key `CTRL` (or `CMD` under macOS) and left-clicking all the notes to be selected. After articulation elements have been inserted, the remain selected; so, pressing `X` multiple times will set the `@place` attribute of the articulation elements accordingly.
 
-For the many ways to manipulate elements and/or MEI encoding, please see [Manipulating]({{ site.baseurl }}/docs/basic/manipulating).
+For the many ways to manipulate elements and/or MEI encoding, please see [Manipulating]({{ site.baseurl }}/docs/basic/manipulating) and [MEI toolbox]({{ site.baseurl }}/docs/basic/meitoolbox).

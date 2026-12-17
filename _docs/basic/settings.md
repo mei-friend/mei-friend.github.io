@@ -27,9 +27,9 @@ In this panel you have three tabs: mei-friend, editor and Verovio. There is a se
 
 - **Speed mode:** Toggle Speed Mode. In Speed mode, only the current page is sent to Verovio to reduce rendering time with large files. See also [Working with large files: Speed mode]({{ site.baseurl }}/docs/advanced/largefiles.md). This option can also be toggled the notation control bar.
 
-- **Style of generated xml:ids:** This option defines the format of xml:ids that are automatically created using `Manipulate -> Re-render MEI (with ids)`. This is mostly just preference...
+- **Style of generated xml:ids:** This option defines the format of the xml:ids that mei-friend creates, for example when you insert an element or use the [`Ids` tab]({{ site.baseurl }}/docs/basic/meitoolbox/#ids) of the MEI toolbox, where you can also change this option. This is mostly just preference...
 
-- **Insert application statement:** Inserts default meta data into the first three lines of an MEI file if it is ``Rerenderd via Verovio`` at any point. If you made any changes to the schema used, it is recommended to turn this off so you do not have to change it back every time you rerender.
+- **Insert application statement:** Inserts default meta data into the first three lines of an MEI file if it is [reformatted via Verovio]({{ site.baseurl }}/docs/basic/meitoolbox/#reformat) at any point. If you made any changes to the schema used, it is recommended to turn this off so you do not have to change it back every time you rerender.
 
 - **Language:** Select your preferred language.
 
@@ -67,35 +67,18 @@ Allows you to show/hide certain control items in the notation control bar in ord
 
 More information [here]({{ site.baseurl }}/docs/basic/midiplayback).
 
-### Transpose
-mei-friend exposes [Verovio's transposition functionality](https://book.verovio.org/advanced-topics/transposition.html){:target="_blank"} to be controlled through the mei-friend settings panel. Verovio supports a base-40 transposition system that allows for all musically sensible transposition intervals containing up to two sharps or flats (double augmented or double diminished, respectively). 
-
-Transposition can be switched on and off through a checkbox. When activated, the user may select the transposition parameters (transpose by interval or to a specific key) and press the ``transpose`` button to execute the transposition and display the transposed notation in the notation panel. When transposing by interval, multiple presses on the transpose button will successively change the notation. **The encoding remains unchanged while transposing.** 
-
-In order to also transpose the encoding, activate and adjust the transposition settings as required and use ``Manipulate -> Rerender via Verovio`` from the control menu. This will run the encoding through Verovio and display it in the CodeMirror editor. (Note: this may change the schema settings to the Verovio defaults.)
-
-<figure class="thirdwidth">
-    <div class="figure-title">Fig.&thinsp;3: Transposition settings.</div>
-        <img class="figure-img" src="{{ site.baseurl }}/assets/img/settings/mei-friend-transposition-settings.png" 
-            alt="Transposition settings in the mei-friend settings panel" />
-    <figcaption class="figure-caption">Excerpt from the mei-friend settings panel: transposition settings.</figcaption>
-</figure>
-
-
-### Renumber measures
-
-- **Continue across incomplete measures:** Measures that are incomplete (thus have attribute `@metcon="false"`) will also be counted as if they were full measures.
-- **Use suffix at incomplete measures:** Only selectable if "Continue across incomplete measures" is NOT activated. Inserts the suffix "cont" (for "continued") for incomplete measures that follow another incomplete measure.
-- **Continue across endings:** Continue numbering measures across multiple endings.
-- **Use suffix at endings:** Only selectable if numbering is NOT continued across endings. Inserts a suffix for measures in endings. E.g. measures in ending 1 will be numbered "90-a, 91-a..." and in ending 2 "90-b, 91-b...". "ending@n" will take the value of `@n` from the `<ending>` element the measures are in and add it to the measure numbers (e.g. measures in ending "1." will get the suffix "1.").
-
-See also [manipulating]({{ site.baseurl }}/docs/basic/manipulating/#renumbering-measures).
-
 ### Annotations
 
 - **Show annotations** (in the notation) 
 - **Show annotation panel:** Same effect as the annotations icon in the top right next to the settings icon.
 - **Maximum number of annotations:** This limits the number of annotations displayed and is useful to prevent mei-friend from slowing down.
+
+### MEI toolbox
+
+- **Show MEI toolbox:** Same effect as the toolbox icon at the top right.
+- **MEI toolbox position:** Select the position of the toolbox relative to the editor (default: bottom).
+
+The settings for transposing and for renumbering measures are now in the [`Transpose`]({{ site.baseurl }}/docs/basic/meitoolbox/#transpose) and [`Renumber`]({{ site.baseurl }}/docs/basic/meitoolbox/#renumber) tabs of the [MEI toolbox]({{ site.baseurl }}/docs/basic/meitoolbox).
 
 ### Facsimile panel
 
@@ -146,7 +129,9 @@ This option allows you to hide or show available GitHub Actions when navigating 
 ### Editor behavior
 
 - **Auto validation:** Enable automatic validation to validate encoding against schema after each edit. This feature works like a spell checker for MEI. More information [here]({{ site.baseurl }}/docs/basic/validation).
-- **Auto show validation report:** The validation report will be displayed automatically at the end of the validation process.
+- **Schema validation:** Validate the encoding against its schema (default: on).
+- **Schema validator:** Select the library used for the schema validation, salve (default) or libxml2.
+- **Schematron validation:** Also check the additional rules contained in the schema. On by default for the schemas of MEI 4.0.1, 5.0, and 5.1. This may take a while for large encodings.
 - **Auto close brackets:** Automatically close brackets.
 - **Auto close tags:** Automatically close tags of elements if written by hand.
 - **Match tags:** Highlight elements tags around the cursor in the editor.

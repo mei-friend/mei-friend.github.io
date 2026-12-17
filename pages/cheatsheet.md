@@ -211,26 +211,32 @@ You can use the following shortcuts in combination with click and drag for selec
 
 ### Manipulating the MEI encoding
 
+Most of these functions belong to the [MEI toolbox]({{ site.baseurl }}/docs/basic/meitoolbox), where you find their options and results.
+
 <table>
     <tr>
-        <td class="icons"><span class="keyIcon cmdKey"></span><span class="keyIcon shiftKey"></span><span class="keyIcon">C</span></td>
-        <td class="explanation">Remove @accid.ges when @accid is present </td>
+        <td class="icons"><span class="keyIcon ctrlKey"></span><span class="keyIcon shiftKey"></span><span class="keyIcon">C</span></td>
+        <td class="explanation">Check `@accid.ges` against key signature, accidentals, and ties</td>
     </tr>
-    <tr>Renumber measures (counts successive measures with `@metcon="false"` as one, counts multiple endings with same numbering)
-        <td class="icons"><span class="keyIcon shiftKey"></span><span class="keyIcon">R</span></td>
-        <td class="explanation">Test renumbering (output to console)</td>
+    <tr>
+        <td class="icons"><span class="keyIcon cmdKey"></span><span class="keyIcon shiftKey"></span><span class="keyIcon">V</span></td>
+        <td class="explanation">Validate the encoding</td>
     </tr>
     <tr>
         <td class="icons"><span class="keyIcon cmdKey"></span><span class="keyIcon shiftKey"></span><span class="keyIcon">R</span></td>
-        <td class="explanation">Execute renumbering</td>
+        <td class="explanation">Renumber measures, with the options of the `Renumber` tab</td>
     </tr>
     <tr>
         <td class="icons"><span class="keyIcon cmdKey"></span><span class="keyIcon">M</span></td>
-        <td class="explanation">Add XML ids to MEI (done natively in mei-friend)</td>
+        <td class="explanation">Add xml:ids to elements without one</td>
     </tr>
     <tr>
         <td class="icons"><span class="keyIcon cmdKey"></span><span class="keyIcon shiftKey"></span><span class="keyIcon">M</span></td>
-        <td class="explanation">Add XML ids from MEI, except those used for referencing other elements (done natively in mei-friend)</td>
+        <td class="explanation">Remove xml:ids, except those used for referencing other elements</td>
+    </tr>
+    <tr>
+        <td class="icons"><span class="keyIcon cmdKey"></span><span class="keyIcon shiftKey"></span><span class="keyIcon">X</span></td>
+        <td class="explanation">Reformat the encoding via XML parser</td>
     </tr>
     <tr>
         <td class="icons"><span class="keyIcon cmdKey"></span><span class="keyIcon">I</span></td>
@@ -243,6 +249,53 @@ You can use the following shortcuts in combination with click and drag for selec
     <tr>
         <td class="icons"><span class="keyIcon cmdKey"></span><span class="keyIcon">/</span></td>
         <td class="explanation">Surround selected encoding in the editor with last tag specified in context menu (entire current tag selected, if only single cursor position provided)</td>
+    </tr>
+</table>
+
+### Entering lyrics
+
+See [Lyrics]({{ site.baseurl }}/docs/basic/lyrics) for details. The first shortcut starts typing at the selected note; all others apply while the text box is open.
+
+<table>
+    <tr>
+        <td class="icons"><span class="keyIcon cmdKey"></span><span class="keyIcon">L</span></td>
+        <td class="explanation">Enter lyrics at the selected note, chord, or syllable</td>
+    </tr>
+    <tr>
+        <td class="icons"><span class="keyIcon">SPACE</span></td>
+        <td class="explanation">End the word and go to the next note</td>
+    </tr>
+    <tr>
+        <td class="icons"><span class="keyIcon">-</span></td>
+        <td class="explanation">Continue the word on the next note (hyphen)</td>
+    </tr>
+    <tr>
+        <td class="icons"><span class="keyIcon">_</span></td>
+        <td class="explanation">Hold the syllable over the next note (extender line)</td>
+    </tr>
+    <tr>
+        <td class="icons"><span class="keyIcon">TAB</span>, <span class="keyIcon shiftKey"></span><span class="keyIcon">TAB</span></td>
+        <td class="explanation">Go to the next or previous note</td>
+    </tr>
+    <tr>
+        <td class="icons"><span class="keyIcon">&uarr;</span>, <span class="keyIcon">&darr;</span></td>
+        <td class="explanation">Go to the verse above or below</td>
+    </tr>
+    <tr>
+        <td class="icons"><span class="keyIcon">RETURN</span></td>
+        <td class="explanation">Start a new verse below</td>
+    </tr>
+    <tr>
+        <td class="icons"><span class="keyIcon altKey"></span><span class="keyIcon">&rarr;</span></td>
+        <td class="explanation">Push this and the following syllables to the next note</td>
+    </tr>
+    <tr>
+        <td class="icons"><span class="keyIcon altKey"></span><span class="keyIcon">&larr;</span></td>
+        <td class="explanation">Pull this and the following syllables to the previous note</td>
+    </tr>
+    <tr>
+        <td class="icons"><span class="keyIcon">ESC</span></td>
+        <td class="explanation">Finish entering lyrics</td>
     </tr>
 </table>
 

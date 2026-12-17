@@ -6,7 +6,7 @@ layout: page
 ---
 # XML Schema Validation
 
-The MEI validation and RNG loading code is adapted from the implementation in the [Verovio editor](https://editor.verovio.org){:target="_blank"}, kindly contributed by Laurent Pugin. It makes use of [libxml2](https://gitlab.gnome.org/GNOME/libxml2/){:target="_blank"} by the GNOME project. 
+The MEI validation and RNG loading code is adapted from the implementation in the [Verovio editor](https://editor.verovio.org){:target="_blank"}, kindly contributed by Laurent Pugin. It makes use of [salve](https://github.com/mangalam-research/salve){:target="_blank"} or, alternatively, [libxml2](https://gitlab.gnome.org/GNOME/libxml2/){:target="_blank"} by the GNOME project. 
 
 
 ## Loading the RNG schema
@@ -30,12 +30,26 @@ mei-friend uses CodeMirror's hinting functionality to display schema-informed re
 
 ## Schema validation
 
-mei-friend uses [libxml2](https://gitlab.gnome.org/GNOME/libxml2/){:target="_blank"} to validate against the RNG schema given in the MEI file's prolog (see above). 
+mei-friend checks your encoding in two steps:
 
-The status of the validation process is displayed in the little **validation status icon** at the upper-left corner of the editor panel (see Fig.&thinsp;1 in [getting-started]({{ site.baseurl }}/docs/basic/getting-started)). It shows a green tick to show successful validation without any messages, an orange downwards-pointing arrow during schema download and an orange spinning clock during validation, a red question-tag for a missing schema file, and a red triangle to indicate completed validation with validation messages. 
+- The **schema validation** compares elements, attributes, and values with the RNG schema given in the MEI file's prolog (see above). By default, it uses salve, which names the element and attribute concerned in each message. You can switch to libxml2 in the [editor settings]({{ site.baseurl }}/docs/basic/settings/#editor-behavior).
+- The **Schematron validation** checks additional rules contained in the schema, for example that a slur has an end. It starts once you have not typed for two seconds, and takes longer than the schema validation, especially with large encodings. It is on by default for the schemas of MEI 4.0.1, 5.0, and 5.1. For other schemas, you can switch it on in the editor settings.
 
-Validation messages are shown in the validation report next to the validation status icon. The validation report modal can be shown and hidden through a mouse click on the validation icon. The validation report lists the validation messages as output by libxml2 together with the line number to which each message belongs. The validation messages in the report are clickable making the editor jump to the respective line number upon mouse click.
+### Validation status icon
 
-The validation frequency depends on the auto validation settings in the editor settings menu (`View --> Settings panel --> Editor settings`). When "Auto validation" is checked (as it is by default), validation is initiated after each edit operation in the editor panel or through mei-friend functionality of the notation panel. If this potentially high frequency of validation operations is too much, you may uncheck this option. When "Auto validation" is unchecked (set to manual), the validation status icon shows a grey question-tag and validation can be initiated by clicking on the validation status icon or selecting `Code --> Validate` in the menu bar or keyboard shortcut provided there. 
+The little **validation status icon** at the upper-left corner of the editor panel (see Fig.&thinsp;1 in [getting-started]({{ site.baseurl }}/docs/basic/getting-started)) shows the status of the validation:
 
+- a green tick: no errors were found
+- a red triangle with a number: there are validation messages
+- an orange downwards-pointing arrow: the schema is being downloaded
+- an orange spinning clock: validation is running; a second clock next to the result means that the Schematron validation is still under way
+- a grey question tag: the encoding has not been validated, because automatic validation is off
+- a red question tag: the schema file is missing
 
+### Validation report
+
+Click on the validation status icon to show or hide the validation report. It opens in the [`Validate` tab]({{ site.baseurl }}/docs/basic/meitoolbox/#validate) of the MEI toolbox and lists all messages with their line numbers. Click on a message to jump to that line in the editor.
+
+### Automatic and manual validation
+
+When "Auto validation" is checked in the [editor settings]({{ site.baseurl }}/docs/basic/settings/#editor-behavior) or in the `Validate` tab (as it is by default), mei-friend validates after each edit in the editor panel or in the notation panel. If this is too much, you may uncheck the option. You can then start the validation by clicking on the validation status icon, with the `Validate` button in the toolbox, or by selecting `Code -> Validate` in the menu bar (`CTRL - SHIFT - V`, or `CMD - SHIFT - V` under macOS).

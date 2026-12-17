@@ -29,7 +29,7 @@ If "[Code folding]({{ site.baseurl }}/docs/basic/settings/#editor-appearance)" i
 
 ## Indent selection
 
-You can easily indent a selected part in the editor panel of your file with `Indent selection`. The indentation size can be adjusted in the [settings]({{ site.baseurl }}/docs/basic/settings/#editor-appearance). If no section over multiple lines is selected the entire MEI-file will be indentet.
+You can easily indent a selected part in the editor panel of your file with `Indent selection`. The indentation size can be adjusted in the [settings]({{ site.baseurl }}/docs/basic/settings/#editor-appearance). If no section over multiple lines is selected the entire MEI-file will be indentet. `Reformat via XML parser`, also in the `Code` menu, additionally puts the attributes into a uniform order (see [Reformat]({{ site.baseurl }}/docs/basic/meitoolbox/#reformat)).
 
 ## Surround with tags
 

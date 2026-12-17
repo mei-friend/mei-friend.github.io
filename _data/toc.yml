@@ -14,8 +14,12 @@
           url: "docs/basic/navigation/"
         - title: Inserting
           url: "docs/basic/inserting/"
+        - title: Lyrics
+          url: "docs/basic/lyrics/"
         - title: Manipulating
           url: "docs/basic/manipulating/"
+        - title: "MEI toolbox"
+          url: "docs/basic/meitoolbox/"
         - title: Editing
           url: "docs/basic/editing/"
         - title: Settings
