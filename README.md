@@ -8,14 +8,19 @@ Source of the [mei-friend help pages](https://mei-friend.github.io), built with 
 |---|---|
 | `main` | <https://mei-friend.github.io/> |
 | `staging` | <https://mei-friend.github.io/staging/> |
+| `testing` | <https://mei-friend.github.io/testing/> |
 | `develop` | <https://mei-friend.github.io/develop/> |
 
 Work on `develop` (or a `develop-<feature>` branch), merge into `staging` to preview a release, then into `main` to publish it.
-Pushing to any of these three branches runs [.github/workflows/pages.yml](.github/workflows/pages.yml), which rebuilds and publishes all three sites together.
-Settings specific to one site live in [_config.staging.yml](_config.staging.yml) and [_config.develop.yml](_config.develop.yml).
+Use `testing` to publish material for public trial before it is ready for `staging`.
+Pushing to any of these four branches runs [.github/workflows/pages.yml](.github/workflows/pages.yml), which rebuilds and publishes all four sites together.
+Settings specific to one site live in [_config.staging.yml](_config.staging.yml), [_config.testing.yml](_config.testing.yml) and [_config.develop.yml](_config.develop.yml).
+
+Each branch has its own copy of the workflow, and a push uses the copy on the branch that was pushed.
+When you change the workflow or add a site, merge the change into all four branches; otherwise a push to a branch without it can remove a site.
 
 When linking to another page or an image, always start the path with `{{ site.baseurl }}`.
-Without it, the link works in production but leads out of the staging and develop sites.
+Without it, the link works in production but leads out of the staging, testing and develop sites.
 
 The rest of this file describes the theme the site is based on.
 

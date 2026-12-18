@@ -1,0 +1,14 @@
+# Overrides for the testing site at https://mei-friend.github.io/testing/
+#
+# The deployment workflow (.github/workflows/pages.yml) appends this file to
+# _config.yml when it builds the 'testing' branch. Production never uses it.
+#
+# To preview the testing site locally:
+#   bundle exec jekyll serve --config _config.yml,_config.testing.yml
+
+title: Help (testing)
+baseurl: "/testing"
+github_branch: "testing"
+
+# Names the version in the banner and asks search engines not to index the site
+preview: testing
