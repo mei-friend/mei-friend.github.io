@@ -56,7 +56,7 @@ To write one of these characters into the syllable itself, for example for two w
 
 ### Pasting text
 
-You can paste several syllables at once into the text box. They are spread over the following notes by the same rules: spaces separate words and hyphens separate syllables. If there are more syllables than notes, a warning tells you so. For longer texts, the [`Lyrics` tab](#editing-a-whole-verse-the-lyrics-tab) is more convenient.
+You can paste several syllables at once into the text box. They are spread over the following notes by the rules of the [`Lyrics` tab](#writing-the-text): spaces separate words, hyphens separate syllables, and each further hyphen or underscore holds a syllable over one more note. If there are more syllables than notes, a warning tells you so. For longer texts, the [`Lyrics` tab](#editing-a-whole-verse-the-lyrics-tab) is more convenient.
 
 ## Moving syllables: push and pull
 
@@ -107,10 +107,11 @@ As long as you have not changed the text, it follows the encoding. Once you have
 | --- | --- |
 | space, new line | next word |
 | `-` within a word | next syllable |
-| `_` on its own | the syllable before is held over one more note |
+| `_` after a word | an extender line |
+| each further `-` or `_` | the syllable before is held over one more note |
 | `*` on its own | a note without a syllable |
 
-For example: `Dei-ne Zau-ber bin-den _ wie-der,`
+For example: `Dei-ne Zau-ber bin-den__ wie-der,` holds &ldquo;den&rdquo; over two notes, with an extender line, and `glo--ri-a` holds &ldquo;glo&rdquo; over two notes within the word. Spaces among hyphens and underscores make no difference: `glo - - ri-a` is the same as `glo--ri-a`.
 
 Line breaks are only there for your convenience and are not written into the encoding. Text in curly brackets (`{…}`) stands for a syllable that cannot be shown as plain text, for instance because it contains markup. Leave it unchanged and on its note; otherwise, nothing is applied. 
 
@@ -118,7 +119,7 @@ If there are more syllables than notes, the text is written as far as it fits. T
 
 ### Slurs
 
-With `One syllable per slur`, all notes under a slur share one syllable, so you do not need to write underscores for them. This is on by default. If the encoding already has several syllables under one slur, mei-friend switches it off. Only slurs with `@startid` and `@endid` are taken into account.
+With `One syllable per slur`, all notes under a slur share one syllable, so you do not need to write further hyphens or underscores for them. This is on by default. If the encoding already has several syllables under one slur, mei-friend switches it off. Only slurs with `@startid` and `@endid` are taken into account.
 
 ### Splitting words into syllables
 
