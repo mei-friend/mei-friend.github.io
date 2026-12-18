@@ -2,14 +2,20 @@
 #
 #   main    -> https://mei-friend.github.io/
 #   staging -> https://mei-friend.github.io/staging/
+#   testing -> https://mei-friend.github.io/testing/
 #   develop -> https://mei-friend.github.io/develop/
 #
 # GitHub Pages replaces the whole site on every deployment, so a push to any of
 # these branches rebuilds all of them.
 #
 # If the main or staging build fails, nothing is deployed and the currently
-# published site stays up. If only the develop build fails, the others are still
-# deployed, /develop/ is missing until it is fixed, and the run is marked failed.
+# published site stays up. If the testing or develop build fails, the other sites
+# are still deployed, the failed one is missing until it is fixed, and the run is
+# marked failed.
+#
+# Each branch carries its own copy of this file, and a push runs the copy on the
+# pushed branch. Merge changes to this file into all four branches, or a push to
+# a branch without them can remove a site.
 name: Deploy help pages
 
 on:
@@ -17,6 +23,7 @@ on:
     branches:
       - 'main'
       - 'staging'
+      - 'testing'
       - 'develop'
   workflow_dispatch:
 
@@ -34,6 +41,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     outputs:
+      testing: ${{ steps.testing.outcome }}
       develop: ${{ steps.develop.outcome }}
     steps:
       - name: Checkout main
@@ -48,16 +56,23 @@ jobs:
           ref: staging
           path: staging
 
+      - name: Checkout testing
+        uses: actions/checkout@v4
+        with:
+          ref: testing
+          path: testing
+
       - name: Checkout develop
         uses: actions/checkout@v4
         with:
           ref: develop
           path: develop
 
-      - name: Apply staging and develop configuration
+      - name: Apply staging, testing and develop configuration
         # jekyll-build-pages only reads _config.yml; later keys override earlier ones
         run: |
           cat staging/_config.staging.yml >> staging/_config.yml
+          cat testing/_config.testing.yml >> testing/_config.yml
           cat develop/_config.develop.yml >> develop/_config.yml
 
       # Production first: Jekyll empties its destination directory before writing
@@ -72,6 +87,14 @@ jobs:
         with:
           source: ./staging
           destination: ./_site/staging
+
+      - name: Build testing
+        id: testing
+        continue-on-error: true
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./testing
+          destination: ./_site/testing
 
       - name: Build develop
         id: develop
@@ -95,13 +118,17 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v5
 
-  # Runs last so that a broken develop build is noticed without holding up the rest
-  report-develop:
+  # Runs last so that a broken testing or develop build is noticed without holding up the rest
+  report-failed-builds:
     needs: [build, deploy]
-    if: needs.build.outputs.develop == 'failure'
+    if: needs.build.outputs.testing == 'failure' || needs.build.outputs.develop == 'failure'
     runs-on: ubuntu-latest
     steps:
-      - name: Report failed develop build
+      - name: Report failed builds
+        env:
+          TESTING: ${{ needs.build.outputs.testing }}
+          DEVELOP: ${{ needs.build.outputs.develop }}
         run: |
-          echo "::error::The develop build failed, so /develop/ is missing from the published site. See the 'Build develop' step."
+          [ "$TESTING" = failure ] && echo "::error::The testing build failed, so /testing/ is missing from the published site. See the 'Build testing' step."
+          [ "$DEVELOP" = failure ] && echo "::error::The develop build failed, so /develop/ is missing from the published site. See the 'Build develop' step."
           exit 1
