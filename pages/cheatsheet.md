@@ -119,8 +119,8 @@ You can use the following shortcuts in combination with click and drag for selec
 <table>
     <tr>
         <td class="icons"><span class="keyIcon">X</span></td>
-        <td class="explanation">Invert attribute `@place` (dir, dynam, trill, tuplet number, ...),
-        `@curvedir` (slur, tie, ...), `@stem.dir` (note, chord)
+        <td class="explanation">Invert attribute <span class="code">@place</span> (dir, dynam, trill, tuplet number, ...),
+        <span class="code">@curvedir</span> (slur, tie, ...), <span class="code">@stem.dir</span> (note, chord)
         from above to below or below to above for selected element</td>
     </tr>
     <tr>
@@ -130,8 +130,9 @@ You can use the following shortcuts in combination with click and drag for selec
     </tr>
     <tr>
         <td class="icons"><span class="keyIcon">V</span></td>
-        <td class="explanation">Insert vertical group (`@vgrp`) attribute to selected elements with a new value for the displayed page</td>
+        <td class="explanation">Insert vertical group (<span class="code">@vgrp</span>) attribute to selected elements with a new value for the displayed page</td>
     </tr>
+    <tr>
         <td class="icons"><span class="keyIcon">C</span></td>
         <td class="explanation">Convert selected note(s) to a new chord (having selected notes as children and cue, dur, dots, grace, stem.dir attributes in chord element) and vice versa (remove chord element while copying cue, dur, dots, grace, stem.dir attributes to note elements)</td>
     </tr>
@@ -149,7 +150,7 @@ You can use the following shortcuts in combination with click and drag for selec
         <td class="explanation">Delete selected elements both in encoding and notation.
             Applies to all control elements, clef change, accid, artic, beam, beamSpan, note, chord, rest, mRest, multiRest.
             When deleting the last note inside a chord, beam, tuplet, fTrem, bTrem, these parent elements will also get deleted.
-            When deleting an element that is been pointed to by another element (such as by a slur through `@startid` or `@endid`),
+            When deleting an element that is been pointed to by another element (such as by a slur through <span class="code">@startid</span> or <span class="code">@endid</span>),
             this pointing element will also be deleted.
         </td>
     </tr>
@@ -232,7 +233,7 @@ Most of these functions belong to the [MEI toolbox]({{ site.baseurl }}/docs/basi
 <table>
     <tr>
         <td class="icons"><span class="keyIcon ctrlKey"></span><span class="keyIcon shiftKey"></span><span class="keyIcon">C</span></td>
-        <td class="explanation">Check `@accid.ges` against key signature, accidentals, and ties</td>
+        <td class="explanation">Check <span class="code">@accid.ges</span> against key signature, accidentals, and ties</td>
     </tr>
     <tr>
         <td class="icons"><span class="keyIcon cmdKey"></span><span class="keyIcon shiftKey"></span><span class="keyIcon">V</span></td>
@@ -240,7 +241,7 @@ Most of these functions belong to the [MEI toolbox]({{ site.baseurl }}/docs/basi
     </tr>
     <tr>
         <td class="icons"><span class="keyIcon cmdKey"></span><span class="keyIcon shiftKey"></span><span class="keyIcon">R</span></td>
-        <td class="explanation">Renumber measures, with the options of the `Renumber` tab</td>
+        <td class="explanation">Renumber measures, with the options of the <span class="code">Renumber</span> tab</td>
     </tr>
     <tr>
         <td class="icons"><span class="keyIcon cmdKey"></span><span class="keyIcon">M</span></td>
