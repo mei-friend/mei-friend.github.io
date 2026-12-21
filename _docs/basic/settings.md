@@ -45,7 +45,7 @@ Allows you to show/hide certain control items in the notation control bar in ord
 
 - **Show flip to page controls:** Show controls for flip-to-page behavior that is whether notation flips to the page of the current element in the editor panel.
 - **Show notation update controls:** Show controls for notation updating behavior after changes in the editor panel. 
-- **Show notation font selector:** Select the notation font used in the notation panel.
+- **Show notation font selector:** Select the notation font used in the notation panel. The font for text is chosen separately, see [Fonts](#fonts).
 - **Show navigation arrows:** These arrows allow to navigate in the notation panel from note to note horizontally or vertically (alternatively use the four arrow keys).
 - **Show speed mode checkbox:** Show the speed mode checkbox in the notation panel. For more information about the speed mode see [Working with large files: Speed mode]({{ site.baseurl }}/docs/advanced/largefiles.md).
 
@@ -141,3 +141,14 @@ This option allows you to hide or show available GitHub Actions when navigating 
 ## Verovio settings
 
 These are all settings that are provided by the Verovio toolkit for engraving the notation. Click [here](https://book.verovio.org/toolkit-reference/toolkit-options.html) for information about them.
+
+### Fonts
+
+Two fonts shape the look of the notation, and both are set in the Verovio settings (type `font` into the filter field at the top of the panel to find them quickly):
+
+- **Notation font:** the font for the music symbols (Leipzig, Bravura, Gootville, Leland, or Petaluma). It can also be chosen with the notation font selector in the notation control bar (see [Notation control bar](#notation-control-bar)).
+- **Text font:** the font for all text in the notation, such as titles and other header and footer text, lyrics, tempo indications, and directives. You can choose between Tinos (the default, similar to Times), Edwin, Arimo (similar to Arial), Libertinus Serif, and Petaluma Script. All of them are published under the SIL Open Font License.
+
+The selected text font is also used in the files you export: it is embedded in the SVG and PDF files that mei-friend generates (see [Preview and save PDF]({{ site.baseurl }}/docs/basic/import-export#preview-and-save-pdf)). In the PDF preview, a text font selector appears next to the notation font selector in the notation control bar.
+
+{% include alert.html type="info" title="Why is there no text font setting?" content="The choice of text fonts requires Verovio 6.5.0 or later. With older Verovio versions (see <b>Verovio version</b> in the mei-friend settings), text is always shown in a Times-like font, and the text font setting and selector are not available." %}
