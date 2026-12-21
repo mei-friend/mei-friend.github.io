@@ -165,7 +165,7 @@ mei-friend also uses this order whenever it changes an element for you, not only
 
 ## Lyrics
 
-Shows the lyrics of one verse as plain text, so that you can paste, edit, and hyphenate a complete text. This tab is described on its own page, together with typing lyrics in the notation: see [Lyrics]({{ site.baseurl }}/docs/basic/lyrics/#editing-a-whole-verse-the-lyrics-tab).
+Shows the lyrics of one verse as plain text, so that you can paste, edit, and hyphenate a complete text. The text is linked with the notation and the encoding: a selected note marks its syllable in the text, and the caret in the text selects its note. This tab is described on its own page, together with typing lyrics in the notation: see [Lyrics]({{ site.baseurl }}/docs/basic/lyrics/#editing-a-whole-verse-the-lyrics-tab).
 
 ## Transpose
 

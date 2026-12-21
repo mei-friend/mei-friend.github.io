@@ -83,7 +83,7 @@ Syllables never overwrite each other and never cross a rest. Pushing therefore n
 
 ## Editing a whole verse: the Lyrics tab
 
-The `Lyrics` tab of the [MEI toolbox]({{ site.baseurl }}/docs/basic/meitoolbox) shows the text of one verse in one staff as plain text. Use it to paste a complete text, to correct a verse, or to have words divided into syllables.
+The `Lyrics` tab of the [MEI toolbox]({{ site.baseurl }}/docs/basic/meitoolbox) shows the text of one verse in one staff as plain text. Use it to paste a complete text, to correct a verse, or to have words divided into syllables. The text is [linked with the notation and the encoding](#text-notation-and-encoding-are-linked): what you select in one of them is shown in the others.
 
 <figure class="twothirdswidth">
     <div class="figure-title">Fig.&thinsp;4: The Lyrics tab.</div>
@@ -100,6 +100,24 @@ The `Lyrics` tab of the [MEI toolbox]({{ site.baseurl }}/docs/basic/meitoolbox) 
 As long as you have not changed the text, it follows the encoding. Once you have, it stays as you wrote it until you click on `Apply`, or on `Reload from encoding` to discard your changes.
 
 {% include alert.html type="warning" title="The text replaces the verse" content="The text field always stands for all the lyrics of its verse, from the starting note onwards. If you delete words from it, the notes left over lose their syllables when you apply the text." %}
+
+### Text, notation, and encoding are linked
+
+Each syllable of the text belongs to a note, and the `Lyrics` tab shows you which, in both directions:
+
+- **From the notes to the text:** Select a note or a syllable of the staff in the notation, or place the cursor on it in the editor panel, and its syllable is marked in the text. A note without a syllable of its own, such as a tied note, a note under a slur, or a grace note, marks the syllable that is sung on it.
+- **From the text to the notes:** Click into the text, or move the caret with the arrow keys, and the syllable at the caret is selected in the notation and in the editor panel. If you select part of the text, all its syllables are selected. The notation goes to the note as it does for the cursor of the editor panel, and the caret stays in the text, so you can go on typing.
+
+<figure class="figure">
+    <div class="figure-title">Fig.&thinsp;5: A selected note and its syllable.</div>
+        <img class="figure-img" src="{{ site.baseurl }}/assets/img/lyrics/lyrics-linked.png" 
+            alt="Notation, editor panel and Lyrics tab side by side: the note of the syllable 'Zau' is highlighted in the notation, its note element in the editor panel, and 'Zau-' is marked in the text of the Lyrics tab" />
+    <figcaption class="figure-caption">The note of &ldquo;Zau-&rdquo; is selected in the notation. The editor panel shows its <span class="code">&lt;note&gt;</span> element, and the <span class="code">Lyrics</span> tab marks the syllable in the text.</figcaption>
+</figure>
+
+This also works for text that is not applied yet: a syllable then selects the note it would be written to. You can thus check that a pasted text falls on the right notes before you click on `Apply`.
+
+The `Verse` follows the selection as well. If you select a syllable of another verse of the staff, the tab changes to that verse, unless the text has changes that are not applied. If you choose another `Verse` yourself, the selection goes along, to the syllable of that verse on the same note, or to the note itself if it has none.
 
 ### Writing the text
 
