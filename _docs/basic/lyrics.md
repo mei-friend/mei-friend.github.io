@@ -95,7 +95,7 @@ The `Lyrics` tab of the [MEI toolbox]({{ site.baseurl }}/docs/basic/meitoolbox) 
 1. Select the note at which the text should begin and click on `Start at selected note`. The text runs from there to the end of the staff. If you select several notes, it is limited to them. The line at the top shows the current staff, layer, verse, and starting point.
 2. Choose the `Verse`.
 3. Write or paste the text. The list below shows what would change in the encoding. Click on an entry to go to its note.
-4. Click on `Apply` to write the text into the encoding. This is a single step for `Undo`.
+4. Click on `Apply`, or press `CTRL - RETURN` (`CMD - RETURN` under macOS) in the text field, to write the text into the encoding. This is a single step for `Undo`.
 
 As long as you have not changed the text, it follows the encoding. Once you have, it stays as you wrote it until you click on `Apply`, or on `Reload from encoding` to discard your changes.
 
