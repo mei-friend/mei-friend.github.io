@@ -71,6 +71,14 @@ Clicking on `File->Save MEI` (`CTRL-S` on PC, or `CMD-S` on macOS, see Fig.&thin
 
 Clicking on `File->Save as MEI Basic`(`CTRL-SHIFT-B` on PC, or `CMD-SHIFT-B` on macOS) will instruct your browser to download a simplified version (without any editorial or analytical possibilities, as well as the integration of facsimiles and recordings) of the current MEI encoding to your local file system.
 
+### Save as MusicXML
+
+Clicking on `File->Save as MusicXML` will instruct your browser to download the current encoding as an uncompressed MusicXML file, using the encoding file name with a `.musicxml` file extension. The conversion is done by Verovio and always covers the entire encoding, also when speed mode is activated. If the encoding cannot be converted, a warning is displayed and no file is downloaded.
+
+{% include alert.html type="info" title="Why is there no Save as MusicXML menu item?" content='MusicXML export requires Verovio 6.5.0 or later. With an earlier Verovio version selected in the mei-friend settings, the menu item is hidden.' %}
+
+Please note that MusicXML cannot express everything that MEI can, so information may be lost in the conversion. Keep saving your work as MEI, and use MusicXML to exchange it with other notation software.
+
 ### Save SVG
 
 Clicking on `File->Save SVG` will instruct your browser to download the SVG image currently displayed in the notation panel. 
