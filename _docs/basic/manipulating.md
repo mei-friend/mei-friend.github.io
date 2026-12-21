@@ -43,6 +43,12 @@ To modify the pitch of one or several selected notes, use `SHIFT - UP/DOWN` for 
 
 Selected notes or chords may be moved across staves (such as required in piano scores), using `CTRL - ALT - UP/DOWN` (`CMD - OPTION - UP/DOWN` under macOS). This will modify (or add or remove) the `@staff` attribute for all selected elements to indicate the altered staff number that the selected element should appear in. 
 
+### Shifting elements horizontally and vertically
+
+To fine-tune where an element is drawn, select it and use `Increase/Decrease horizontal offset` (`ALT - RIGHT/LEFT`, `OPTION - RIGHT/LEFT` under macOS) or `Increase/Decrease vertical offset` (`ALT - UP/DOWN`, `OPTION - UP/DOWN` under macOS). Each step changes the [`@ho`](https://music-encoding.org/guidelines/v5/attribute-classes/att.visualOffset.ho.html) or [`@vo`](https://music-encoding.org/guidelines/v5/attribute-classes/att.visualOffset.vo.html) attribute of the selected elements by 0.5 virtual units, which is a quarter of the distance between two staff lines (increasing moves to the right or upwards); an offset that returns to zero removes the attribute again.
+
+Not every element takes both offsets: a dynamic or a directive can be shifted in both directions, a note only horizontally. The menu items are greyed out when none of the selected elements can be shifted in that direction.
+
 ## Functions now in the MEI toolbox
 
 The following functions used to be in the `Manipulate` menu. They have moved to the [MEI toolbox]({{ site.baseurl }}/docs/basic/meitoolbox), which you can open with its icon at the top right or with `View -> MEI toolbox`. Their keyboard shortcuts still work, except for `SHIFT - R`, which now inserts a turn. To test the renumbering, use the `Test` button in the `Renumber` tab.
