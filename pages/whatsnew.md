@@ -17,6 +17,7 @@ A lot has happened since version 1.4.2 of July 2026. You can now type lyrics str
 | [Diff view](#see-what-you-have-changed) | your changes since the last commit, side by side |
 | [Search and replace](#search-and-replace) | with regular expressions, also within a selection |
 | [Linked elements](#follow-the-links) | see where a slur, tie, or annotation points to |
+| [Visual offsets](#fine-tune-the-look-of-your-score) | nudge an element to where it looks best |
 | [Repeats and transposition](#write-out-repeats-and-transpose) | written out or transposed with one click |
 | [Text fonts](#a-font-for-your-text) | five fonts for titles, lyrics, and other text |
 | [Large scores](#large-scores-with-several-movements) | speed mode for encodings with several movements |
@@ -121,6 +122,14 @@ Many MEI elements point to others: a slur to its first and last note, a tie to t
 </figure>
 
 To find links that point nowhere, run `Linked elements` in the [Check tab]({{ site.baseurl }}/docs/basic/meitoolbox/#check) of the MEI toolbox. If you prefer to work without the frames, switch off `Show linked elements` in the settings.
+
+## Fine-tune the look of your score
+
+Sometimes a dynamic sits too close to a slur, or a directive collides with a note. Select the element and nudge it to where it looks best: `ALT` with the left and right arrow keys shifts it horizontally, `ALT` with the up and down arrow keys vertically (`OPTION` under macOS). The same functions are now in the `Manipulate` menu, as `Increase/Decrease horizontal offset` and `Increase/Decrease vertical offset`.
+
+Each step moves the element by a quarter of the distance between two staff lines, and is written to the encoding as a `@ho` or `@vo` attribute. The music itself stays as it is; only where the element is drawn changes. Not every element takes both offsets: a dynamic or a directive can be shifted in both directions, a note only horizontally. The menu items are greyed out when the selection cannot be shifted.
+
+[Read more about shifting elements]({{ site.baseurl }}/docs/basic/manipulating/#shifting-elements-horizontally-and-vertically)
 
 ## Write out repeats and transpose
 
