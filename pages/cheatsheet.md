@@ -254,7 +254,7 @@ Most of these functions belong to the [MEI toolbox]({{ site.baseurl }}/docs/basi
 
 ### Entering lyrics
 
-See [Lyrics]({{ site.baseurl }}/docs/basic/lyrics) for details. The first shortcut starts typing at the selected note; all others apply while the text box is open.
+See [Lyrics]({{ site.baseurl }}/docs/basic/lyrics) for details. The first shortcut starts typing at the selected note; the following ones apply while the text box is open. The last one belongs to the text field of the `Lyrics` tab in the MEI toolbox.
 
 <table>
     <tr>
@@ -296,6 +296,10 @@ See [Lyrics]({{ site.baseurl }}/docs/basic/lyrics) for details. The first shortc
     <tr>
         <td class="icons"><span class="keyIcon">ESC</span></td>
         <td class="explanation">Finish entering lyrics</td>
+    </tr>
+    <tr>
+        <td class="icons"><span class="keyIcon cmdKey"></span><span class="keyIcon">RETURN</span></td>
+        <td class="explanation">Apply the text of the `Lyrics` tab to the encoding</td>
     </tr>
 </table>
 
