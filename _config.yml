@@ -35,7 +35,7 @@ github_branch: "main"
 
 # mei-friend version that these help pages describe, shown in the footer.
 # Update it when the documentation is brought up to date with a new release.
-mei_friend_version: "1.8.0"
+mei_friend_version: "1.8.2"
 
 # These options are used to configure the locations of your version history when you want to serve versioned documents
 version_params:
