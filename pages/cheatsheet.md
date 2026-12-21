@@ -190,6 +190,22 @@ You can use the following shortcuts in combination with click and drag for selec
         <td class="icons"><span class="keyIcon altKey"></span><span class="keyIcon cmdKey"></span><span class="keyIcon">&darr;</span></td>
         <td class="explanation">Move note, rest, mRest, multiRest one staff upwards</td>
     </tr>
+    <tr>
+        <td class="icons"><span class="keyIcon altKey"></span><span class="keyIcon">&rarr;</span></td>
+        <td class="explanation">Shift selected elements to the right (increase horizontal offset, <span class="code">@ho</span>)</td>
+    </tr>
+    <tr>
+        <td class="icons"><span class="keyIcon altKey"></span><span class="keyIcon">&larr;</span></td>
+        <td class="explanation">Shift selected elements to the left (decrease horizontal offset, <span class="code">@ho</span>)</td>
+    </tr>
+    <tr>
+        <td class="icons"><span class="keyIcon altKey"></span><span class="keyIcon">&uarr;</span></td>
+        <td class="explanation">Shift selected elements upwards (increase vertical offset, <span class="code">@vo</span>)</td>
+    </tr>
+    <tr>
+        <td class="icons"><span class="keyIcon altKey"></span><span class="keyIcon">&darr;</span></td>
+        <td class="explanation">Shift selected elements downwards (decrease vertical offset, <span class="code">@vo</span>)</td>
+    </tr>
 </table>
 
 ### Manipulating duration
